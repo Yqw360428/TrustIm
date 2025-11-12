@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+    android:background="@mipmap/mbg"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/back"
+            android:padding="@dimen/dp_dimens_15"/>
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            style="@style/Bold"
+            android:textSize="@dimen/sp_dimens_20"
+            android:textColor="@color/white"
+            android:text="@string/app_name"/>
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_language"
+        android:layout_weight="1"
+        android:layout_marginTop="@dimen/dp_dimens_20"
+        android:layout_marginStart="@dimen/dp_dimens_12"
+        android:layout_marginEnd="@dimen/dp_dimens_12"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+    
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/lan_btn"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/dp_dimens_52"
+        android:layout_marginStart="@dimen/dp_dimens_25"
+        android:layout_marginEnd="@dimen/dp_dimens_25"
+        android:background="@drawable/selector_bg_save"
+        android:gravity="center"
+        android:textSize="@dimen/sp_dimens_16"
+        android:textColor="@color/white"
+        style="@style/Bold"
+        android:text="Save Changes"/>
+
+</androidx.appcompat.widget.LinearLayoutCompat>

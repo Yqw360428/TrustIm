@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <data>
+        <variable
+            name="index"
+            type="Integer" />
+    </data>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vp_img"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/s_top"
+            android:adjustViewBounds="true" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:src="@mipmap/s_bottom"
+            android:adjustViewBounds="true" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/back"
+            android:padding="@dimen/dp_dimens_15" />
+        
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/dp_dimens_25"
+            android:layout_marginEnd="@dimen/dp_dimens_25"
+            android:gravity="center"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    select="@{index >= 0}"
+                    android:src="@drawable/selector_step"/>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    select="@{index >= 1}"
+                    android:layout_marginStart="@dimen/dp_dimens_10"
+                    android:layout_marginEnd="@dimen/dp_dimens_10"
+                    android:src="@drawable/selector_step"/>
+
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    select="@{index >= 2}"
+                    android:src="@drawable/selector_step"/>
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_dimens_30"
+                style="@style/Light"
+                android:textColor="@color/ffdfdfdf"
+                android:textSize="@dimen/sp_dimens_17"
+                android:text="A new world of connection is waiting is waiting for you."/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/step_btn"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/dp_dimens_60"
+                android:layout_marginTop="@dimen/dp_dimens_20"
+                android:background="@mipmap/step_bg"
+                android:gravity="center"
+                style="@style/Medium"
+                android:textColor="@color/white"
+                android:textSize="@dimen/sp_dimens_17"
+                android:text='@{index == 2 ? "Start" : "Continue" }'/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/step_privacy"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/dp_dimens_24"
+                style="@style/Light"
+                android:textSize="@dimen/sp_dimens_12"
+                android:textColor="@color/ffd5d5d5"
+                android:text="By procceeding, you accept our Privacy and Terms"/>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
+
+    </RelativeLayout>
+</layout>

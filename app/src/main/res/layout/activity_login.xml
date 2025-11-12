@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <data>
+
+    </data>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:background="@mipmap/lbg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.quickloan.trustim.widgets.MarqueeImageView
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_dimens_345"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.2" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/l_logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/licon"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.35" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/l_name"
+            app:layout_constraintTop_toBottomOf="@id/l_logo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@mipmap/name"
+            android:layout_marginTop="@dimen/dp_dimens_24"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/l_loading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintTop_toBottomOf="@id/l_name"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:src="@mipmap/l_load" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/l_percent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/dp_dimens_20"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/loadingContainer"
+            android:textColor="@color/white"
+            style="@style/Medium"
+            android:textSize="@dimen/sp_dimens_23" />
+
+        <FrameLayout
+            android:id="@+id/loadingContainer"
+            radius="@{20}"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/dp_dimens_13"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginStart="@dimen/dp_dimens_28"
+            android:layout_marginEnd="@dimen/dp_dimens_28"
+            android:layout_marginBottom="@dimen/dp_dimens_50"
+            android:background="@drawable/bg_progress_bar">
+
+            <View
+                android:id="@+id/movingBar"
+                android:layout_width="@dimen/dp_dimens_100"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_moving_bar" />
+        </FrameLayout>
+
+        <androidx.constraintlayout.widget.Group
+            android:id="@+id/progress_view"
+            android:visibility="gone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="l_percent,loadingContainer" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
